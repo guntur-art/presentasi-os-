@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EndeavourOS - Tugas Sistem Operasi - Guntur Gunawan S.</title>
+<meta name="description" content="Presentasi tugas Sistem Operasi: analisis performa, optimasi, desktop vs mobile OS, dan tren riset EndeavourOS.">
+<style>
+:root{--bg:#0f1420;--fg:#e8ecf4;--mut:#9aa6bf;--acc:#7f3fbf;--acc2:#4fa3ff;--card:#18203199}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,Segoe UI,Roboto,sans-serif}
+.slide{display:none;height:100%;padding:5vh 7vw 9vh;flex-direction:column;justify-content:center;gap:1.6vh;overflow-y:auto;background:radial-gradient(circle at 85% 10%,#7f3fbf33,transparent 45%)}
+.slide.on{display:flex}
+h1{font-size:clamp(2rem,5vw,3.4rem);margin:0;line-height:1.1}
+h2{font-size:clamp(1.4rem,3vw,2.1rem);margin:0;color:var(--acc2)}
+p,li{font-size:clamp(.95rem,1.7vw,1.25rem);line-height:1.45}
+ul{margin:0;padding-left:1.2em}
+.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5vh 1.5vw}
+.card{background:var(--card);border:1px solid #ffffff22;border-radius:12px;padding:1.2vh 1.2vw;font-size:clamp(.85rem,1.5vw,1.1rem)}
+.card b{color:var(--acc2)}
+table{border-collapse:collapse;width:100%;font-size:clamp(.75rem,1.4vw,1.05rem)}
+th,td{border:1px solid #ffffff2a;padding:.6vh .7vw;text-align:left;vertical-align:top}
+th{background:#4fa3ff33}
+.wrap{overflow-x:auto}
+pre{background:#0008;border-radius:10px;padding:1.2vh 1.2vw;font-size:clamp(.75rem,1.4vw,1rem);overflow-x:auto;margin:0}
+.exp{border-left:4px solid var(--acc);background:#7f3fbf22;border-radius:0 10px 10px 0;padding:1vh 1.2vw}
+.exp b{color:#c9a0ff;display:block;font-size:.8em;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.3em}
+.exp p{margin:0 0 .5em;font-size:clamp(.85rem,1.45vw,1.08rem)}
+.exp p:last-child{margin:0}
+body.noexp .exp{display:none}
+nav{position:fixed;bottom:1.5vh;right:3vw;display:flex;gap:8px;align-items:center;color:var(--mut);font-size:.9rem}
+nav button{background:#ffffff1a;color:var(--fg);border:0;border-radius:8px;padding:8px 14px;font-size:.95rem;cursor:pointer}
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--acc2);width:0;transition:width .2s}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<section class="slide on">
+<p class="mut">Tugas Sistem Operasi</p>
+<h1>EndeavourOS</h1>
+<p>Analisis Performa, Optimasi, dan Tren Riset</p>
+<p class="mut">Guntur Gunawan S. - NIM 51250001 - Kelas A Informatika<br>Dosen: Tiawan., S.Kom., M.Kom<br>Institut Teknologi Sains Bandung - 2026</p>
+<div class="exp"><b>Penjelasan</b>
+<p>Selamat pagi/siang. Pada presentasi ini saya membahas sistem operasi EndeavourOS sesuai lima poin tugas: analisis performa, optimasi OS dan sistem terdistribusi, perbandingan OS desktop dengan mobile, tren riset OS masa depan, serta laporan dan presentasi berbasis web.</p></div>
+</section>
+
+<section class="slide">
+<h2>Mengenal EndeavourOS</h2>
+<ul>
+<li>Distribusi Linux berbasis Arch Linux, muncul 2019 (penerus Antergos)</li>
+<li>Rolling release: pembaruan berkelanjutan, tanpa upgrade versi besar</li>
+<li>Paket: pacman, repositori Arch, AUR lewat yay</li>
+<li>Installer Calamares, pilihan desktop: KDE, GNOME, Xfce, i3, dll.</li>
+</ul>
+<div class="exp"><b>Penjelasan</b>
+<p>EndeavourOS adalah turunan Arch Linux yang dibuat agar Arch lebih mudah dipasang tanpa kehilangan sifat aslinya. Model rolling release berarti kita selalu mendapat versi kernel dan paket terbaru, tetapi pengguna harus lebih teliti saat memperbarui sistem. Pacman adalah pengelola paket resmi, sedangkan AUR berisi paket buatan komunitas.</p></div>
+</section>
+
+<section class="slide">
+<h2>1. Analisis Performa</h2>
+<div class="wrap"><table>
+<tr><th>Subsistem</th><th>Metrik</th><th>Alat</th></tr>
+<tr><td>CPU</td><td>Utilisasi, load average</td><td>htop, vmstat, mpstat</td></tr>
+<tr><td>Memori</td><td>Terpakai, cache, swap</td><td>free, smem</td></tr>
+<tr><td>Disk</td><td>Throughput, IOPS, latensi</td><td>iostat, fio</td></tr>
+<tr><td>Jaringan</td><td>Bandwidth, latensi</td><td>iperf3, ss</td></tr>
+<tr><td>Boot</td><td>Waktu boot</td><td>systemd-analyze</td></tr>
+</table></div>
+<div class="exp"><b>Penjelasan</b>
+<p>Performa sistem operasi dinilai dari cara OS mengelola sumber daya utama. Setiap subsistem punya metrik dan alat ukur sendiri. Misalnya load average menunjukkan beban antrean CPU, IOPS menunjukkan seberapa banyak operasi baca/tulis disk per detik, dan systemd-analyze menunjukkan layanan mana yang memperlambat boot.</p></div>
+</section>
+
+<section class="slide">
+<h2>Hasil Pengujian</h2>
+<div class="wrap"><table>
+<tr><th>Parameter</th><th>Sebelum</th><th>Sesudah</th></tr>
+<tr><td>Waktu boot total</td><td>[isi]</td><td>[isi]</td></tr>
+<tr><td>RAM saat idle</td><td>[isi]</td><td>[isi]</td></tr>
+<tr><td>Random read 4K (IOPS)</td><td>[isi]</td><td>[isi]</td></tr>
+<tr><td>stress-ng (bogo ops/s)</td><td>[isi]</td><td>[isi]</td></tr>
+</table></div>
+<div class="exp"><b>Penjelasan</b>
+<p>Tabel ini membandingkan kondisi sebelum dan sesudah optimasi. Pengujian diulang beberapa kali dan diambil rata-ratanya agar hasil adil. Jelaskan di sini angka mana yang membaik paling besar dan subsistem mana yang menjadi bottleneck. [Isi dengan hasil pengukuran di perangkat sendiri.]</p></div>
+</section>
+
+<section class="slide">
+<h2>2. Optimasi pada Satu Mesin</h2>
+<div class="grid">
+<div class="card"><b>Boot</b><br>Nonaktifkan layanan tak perlu</div>
+<div class="card"><b>Memori</b><br>zram, swappiness rendah</div>
+<div class="card"><b>Disk</b><br>fstrim.timer, I/O scheduler</div>
+<div class="card"><b>Paket</b><br>reflector, ParallelDownloads</div>
+<div class="card"><b>Jaringan</b><br>TCP BBR</div>
+<div class="card"><b>Kernel</b><br>linux-zen / linux-lts</div>
+</div>
+<pre>vm.swappiness = 10
+net.core.default_qdisc = fq
+net.ipv4.tcp_congestion_control = bbr</pre>
+<div class="exp"><b>Penjelasan</b>
+<p>Swappiness rendah membuat kernel lebih jarang memindahkan data ke swap, sehingga sistem lebih responsif. zram menyimpan swap terkompresi di RAM. TRIM berkala menjaga kecepatan SSD. BBR adalah algoritma kendali kongesti TCP yang umumnya memperbaiki throughput dan latensi. Pemilihan kernel menyesuaikan kebutuhan: zen untuk responsivitas desktop, lts untuk stabilitas.</p></div>
+</section>
+
+<section class="slide">
+<h2>Optimasi Sistem Terdistribusi</h2>
+<div class="wrap"><table>
+<tr><th>Kebutuhan</th><th>Perangkat</th></tr>
+<tr><td>Akses jarak jauh</td><td>OpenSSH</td></tr>
+<tr><td>Berbagi berkas</td><td>NFS, Samba, Syncthing</td></tr>
+<tr><td>Isolasi layanan</td><td>Docker, Podman (cgroups, namespaces)</td></tr>
+<tr><td>Orkestrasi</td><td>k3s / Kubernetes</td></tr>
+<tr><td>Otomasi</td><td>Ansible</td></tr>
+<tr><td>Penyimpanan terdistribusi</td><td>Ceph, GlusterFS</td></tr>
+</table></div>
+<div class="exp"><b>Penjelasan</b>
+<p>Sistem terdistribusi adalah beberapa komputer yang bekerja sebagai satu sistem. EndeavourOS dapat menjadi node-nya. Container memakai fitur kernel (cgroups dan namespaces) untuk mengisolasi layanan, k3s menjadwalkan beban kerja ke banyak node, dan Ceph/GlusterFS mereplikasi data agar tetap tersedia saat satu node gagal.</p>
+<p>Hal yang perlu dioptimalkan: sinkronisasi waktu antarnode, tuning jaringan, pembatasan sumber daya dengan cgroups, keseragaman versi paket, serta kompromi konsistensi dan ketersediaan (teorema CAP).</p></div>
+</section>
+
+<section class="slide">
+<h2>3. Desktop vs Mobile OS</h2>
+<div class="wrap"><table>
+<tr><th>Aspek</th><th>Desktop (EndeavourOS)</th><th>Android</th><th>iOS</th><th>HarmonyOS</th></tr>
+<tr><td>Kernel</td><td>Linux</td><td>Linux (modifikasi)</td><td>XNU</td><td>LiteOS / kernel sendiri (NEXT)</td></tr>
+<tr><td>Input</td><td>Keyboard, mouse</td><td>Sentuh</td><td>Sentuh</td><td>Sentuh</td></tr>
+<tr><td>Daya</td><td>Fokus performa</td><td>Agresif</td><td>Agresif</td><td>Agresif</td></tr>
+<tr><td>Aplikasi</td><td>Repo, AUR</td><td>Play Store</td><td>App Store</td><td>AppGallery</td></tr>
+<tr><td>Sandbox</td><td>Dasar</td><td>Ketat</td><td>Sangat ketat</td><td>Ketat</td></tr>
+<tr><td>Root</td><td>Penuh</td><td>Tidak</td><td>Tidak</td><td>Tidak</td></tr>
+</table></div>
+<div class="exp"><b>Penjelasan</b>
+<p>Perbedaan terbesar ada pada tujuan desain. OS mobile hidup di perangkat berbaterai, sehingga proses latar belakang dibatasi untuk hemat daya. Aplikasinya diisolasi (sandbox) dan hanya bisa diambil dari toko resmi. Pada desktop Linux, pengguna punya akses root dan bebas memasang apa saja, dengan konsekuensi tanggung jawab keamanan lebih besar. Android memakai kernel Linux, iOS memakai XNU milik Apple, dan HarmonyOS NEXT berdiri sendiri tanpa kompatibilitas APK Android.</p></div>
+</section>
+
+<section class="slide">
+<h2>4. Tren Riset OS Masa Depan</h2>
+<div class="grid">
+<div class="card"><b>Rust di kernel</b><br>Keamanan memori</div>
+<div class="card"><b>eBPF</b><br>Observabilitas dan jaringan</div>
+<div class="card"><b>sched_ext</b><br>Scheduler terprogram</div>
+<div class="card"><b>OS immutable</b><br>Update atomik, rollback</div>
+<div class="card"><b>Microkernel / seL4</b><br>Verifikasi formal</div>
+<div class="card"><b>Confidential computing</b><br>Privasi di cloud</div>
+<div class="card"><b>OS sadar AI</b><br>NPU/GPU kelas satu</div>
+<div class="card"><b>RISC-V</b><br>ISA terbuka</div>
+</div>
+<div class="exp"><b>Penjelasan</b>
+<p>Rust dipakai agar bug memori (penyebab banyak celah keamanan) berkurang. eBPF memungkinkan program aman berjalan di kernel untuk memantau dan memfilter tanpa mengubah kernel. sched_ext membuat penjadwal proses bisa disesuaikan per beban kerja. OS immutable membuat sistem berkas root hanya-baca sehingga pembaruan bisa dibatalkan. seL4 adalah kernel kecil yang kebenarannya dibuktikan secara formal. Confidential computing melindungi data saat diproses, dan RISC-V adalah arsitektur CPU terbuka.</p></div>
+</section>
+
+<section class="slide">
+<h2>Kesimpulan</h2>
+<ul>
+<li>EndeavourOS ringan, fleksibel, dan cocok untuk belajar performa OS</li>
+<li>Performa terukur dan dapat ditingkatkan lewat tuning memori, disk, jaringan, dan boot</li>
+<li>Dapat menjadi node sistem terdistribusi (SSH, container, k3s)</li>
+<li>OS desktop dan mobile berbeda pada daya, keamanan, dan ekosistem</li>
+<li>Riset masa depan: keamanan memori, programabilitas kernel, AI, efisiensi energi</li>
+</ul>
+<div class="exp"><b>Penjelasan</b>
+<p>Ringkasnya, EndeavourOS memberi kontrol besar kepada pengguna sehingga mudah dianalisis dan dioptimalkan. Konsep yang dipelajari di kuliah (penjadwalan, manajemen memori, I/O, isolasi proses) terlihat langsung dalam praktiknya, dan arah riset OS ke depan menekankan keamanan, fleksibilitas, dan efisiensi.</p></div>
+</section>
+
+<section class="slide">
+<p class="mut">Tugas Sistem Operasi - EndeavourOS</p>
+<h1 style="font-size:clamp(2.6rem,8vw,5.5rem)">Terima kasih</h1>
+<div class="grid" style="margin-top:2vh">
+<div class="card"><b>01</b><br>Analisis performa</div>
+<div class="card"><b>02</b><br>Optimasi OS dan sistem terdistribusi</div>
+<div class="card"><b>03</b><br>Desktop vs mobile OS</div>
+<div class="card"><b>04</b><br>Tren riset OS</div>
+</div>
+<p class="mut" style="margin-top:2vh">Guntur Gunawan S. - NIM 51250001 - Kelas A Informatika<br>Dosen: Tiawan., S.Kom., M.Kom<br>Institut Teknologi Sains Bandung - 2026</p>
+</section>
+
+<nav><button id="t">Penjelasan: ON</button><button id="p" aria-label="Sebelumnya">&larr;</button><span id="n"></span><button id="x" aria-label="Berikutnya">&rarr;</button></nav>
+
+<script>
+(function(){
+var s=[].slice.call(document.querySelectorAll('.slide')),i=0,tb=document.getElementById('t');
+function go(k){
+  i=Math.max(0,Math.min(s.length-1,k));
+  s.forEach(function(e,j){e.classList.toggle('on',j===i)});
+  document.getElementById('n').textContent=(i+1)+' / '+s.length;
+  document.getElementById('bar').style.width=((i+1)/s.length*100)+'%';
+  try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+}
+function tog(){document.body.classList.toggle('noexp');tb.textContent='Penjelasan: '+(document.body.classList.contains('noexp')?'OFF':'ON')}
+tb.onclick=tog;
+document.getElementById('p').onclick=function(){go(i-1)};
+document.getElementById('x').onclick=function(){go(i+1)};
+document.addEventListener('keydown',function(e){
+  if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1)go(i+1);
+  if(['ArrowLeft','PageUp'].indexOf(e.key)>-1)go(i-1);
+  if(e.key==='e'||e.key==='E')tog();
+});
+var x0=null;
+document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX});
+document.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+go((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
